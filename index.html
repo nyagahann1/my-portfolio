@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hannah Nyagah - Graphic Designer</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Futuristic color scheme and typography */
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #16213e 50%, #0f3460 100%);
+            background-attachment: fixed;
+            color: #e0e7ff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated gradient background elements */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(100, 150, 255, 0.1) 0%, transparent 70%);
+            animation: float 20s ease-in-out infinite;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(50px, 50px); }
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(100, 150, 255, 0.2);
+            padding: 1rem 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            z-index: 100;
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #6496ff 0%, #ff00ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav a {
+            margin-left: 2rem;
+            text-decoration: none;
+            color: #a0aec0;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #6496ff, #ff00ff);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #6496ff;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 4rem;
+            padding: 5rem 2rem;
+            min-height: 700px;
+        }
+
+        .hero-content h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff 0%, #a0aec0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: #cbd5e1;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .profile-image {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 20px;
+            overflow: hidden;
+            background: rgba(100, 150, 255, 0.1);
+            border: 2px solid rgba(100, 150, 255, 0.3);
+            box-shadow: 0 0 40px rgba(100, 150, 255, 0.2), inset 0 0 40px rgba(100, 150, 255, 0.1);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .profile-image::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(100, 150, 255, 0.1) 0%, transparent 100%);
+            pointer-events: none;
+        }
+
+        .profile-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .profile-image:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 0 60px rgba(100, 150, 255, 0.4), inset 0 0 40px rgba(100, 150, 255, 0.2);
+            border-color: rgba(100, 150, 255, 0.6);
+        }
+
+        /* CTA Button */
+        .cta-button {
+            display: inline-block;
+            padding: 0.95rem 2.5rem;
+            background: linear-gradient(135deg, #6496ff 0%, #ff00ff 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(100, 150, 255, 0.4);
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 40px rgba(100, 150, 255, 0.6), 0 0 20px rgba(255, 0, 255, 0.4);
+        }
+
+        /* About Section */
+        .about {
+            padding: 5rem 2rem;
+            background: rgba(15, 23, 42, 0.5);
+            border-top: 1px solid rgba(100, 150, 255, 0.2);
+            border-bottom: 1px solid rgba(100, 150, 255, 0.2);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: flex-start;
+        }
+
+        .about h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #fff 0%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+        }
+
+        .about-text {
+            font-size: 1rem;
+            color: #a0aec0;
+            margin-bottom: 1.5rem;
+            line-height: 1.9;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .skill-tag {
+            background: rgba(100, 150, 255, 0.1);
+            padding: 0.7rem 1.2rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            border: 1px solid rgba(100, 150, 255, 0.3);
+            box-shadow: 0 0 10px rgba(100, 150, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            background: rgba(100, 150, 255, 0.2);
+            color: #6496ff;
+            border-color: rgba(100, 150, 255, 0.6);
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(100, 150, 255, 0.3);
+        }
+
+        .quote {
+            font-size: 1.3rem;
+            font-style: italic;
+            color: #6496ff;
+            margin-top: 2rem;
+            padding-left: 1.5rem;
+            border-left: 4px solid rgba(100, 150, 255, 0.5);
+        }
+
+        /* Portfolio Section */
+        .portfolio {
+            padding: 5rem 2rem;
+        }
+
+        .portfolio h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, #fff 0%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .portfolio-card {
+            background: rgba(100, 150, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(100, 150, 255, 0.2);
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .portfolio-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(100, 150, 255, 0.1) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(100, 150, 255, 0.3);
+            border-color: rgba(100, 150, 255, 0.5);
+        }
+
+        .portfolio-card:hover::before {
+            opacity: 1;
+        }
+
+        .portfolio-card-image {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, rgba(100, 150, 255, 0.2) 0%, rgba(255, 0, 255, 0.1) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6496ff;
+            font-size: 3.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .portfolio-card-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle, rgba(100, 150, 255, 0.2) 0%, transparent 70%);
+        }
+
+        .portfolio-card-content {
+            padding: 1.5rem;
+        }
+
+        .portfolio-card h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .portfolio-card-category {
+            display: inline-block;
+            font-size: 0.8rem;
+            background: rgba(100, 150, 255, 0.2);
+            color: #6496ff;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            margin-bottom: 0.8rem;
+            border: 1px solid rgba(100, 150, 255, 0.3);
+        }
+
+        .portfolio-card p {
+            font-size: 0.95rem;
+            color: #a0aec0;
+            line-height: 1.6;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 5rem 2rem;
+            background: rgba(15, 23, 42, 0.5);
+            border-top: 1px solid rgba(100, 150, 255, 0.2);
+            border-bottom: 1px solid rgba(100, 150, 255, 0.2);
+        }
+
+        .services h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, #fff 0%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-item {
+            background: rgba(100, 150, 255, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(100, 150, 255, 0.2);
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .service-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 50px rgba(100, 150, 255, 0.2);
+            border-color: rgba(100, 150, 255, 0.4);
+            background: rgba(100, 150, 255, 0.08);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .service-item:hover .service-icon {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .service-item h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .service-item p {
+            color: #a0aec0;
+            font-size: 0.95rem;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 5rem 2rem;
+        }
+
+        .testimonials h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, #fff 0%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: rgba(100, 150, 255, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 5px solid #6496ff;
+            border: 1px solid rgba(100, 150, 255, 0.2);
+            border-left: 5px solid #6496ff;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(100, 150, 255, 0.25);
+            background: rgba(100, 150, 255, 0.08);
+        }
+
+        .testimonial-text {
+            font-size: 1rem;
+            color: #cbd5e1;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .testimonial-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6496ff 0%, #ff00ff 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1.2rem;
+            box-shadow: 0 0 15px rgba(100, 150, 255, 0.4);
+        }
+
+        .testimonial-info h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1rem;
+            color: #fff;
+            margin-bottom: 0.2rem;
+            font-weight: 600;
+        }
+
+        .testimonial-info p {
+            font-size: 0.85rem;
+            color: #708090;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.8) 0%, rgba(16, 52, 96, 0.8) 100%);
+            border-top: 1px solid rgba(100, 150, 255, 0.2);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(100, 150, 255, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .contact > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #fff 0%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+        }
+
+        .contact-description {
+            font-size: 1.1rem;
+            color: #a0aec0;
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            padding: 1rem;
+            border: 1px solid rgba(100, 150, 255, 0.3);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            background: rgba(100, 150, 255, 0.05);
+            color: #e0e7ff;
+            transition: all 0.3s ease;
+        }
+
+        .contact-form input::placeholder,
+        .contact-form textarea::placeholder {
+            color: #708090;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            background: rgba(100, 150, 255, 0.1);
+            border-color: rgba(100, 150, 255, 0.6);
+            box-shadow: 0 0 20px rgba(100, 150, 255, 0.3);
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .contact-form button {
+            align-self: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .social-links a {
+            color: #cbd5e1;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            padding: 0.6rem 1.2rem;
+            border: 2px solid rgba(100, 150, 255, 0.4);
+            border-radius: 50px;
+            background: rgba(100, 150, 255, 0.05);
+        }
+
+        .social-links a:hover {
+            color: #6496ff;
+            border-color: #6496ff;
+            background: rgba(100, 150, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 0 15px rgba(100, 150, 255, 0.3);
+        }
+
+        /* Contact Info Cards Styling */
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .contact-info-card {
+            background: rgba(100, 150, 255, 0.08);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid rgba(100, 150, 255, 0.3);
+            box-shadow: 0 0 20px rgba(100, 150, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .contact-info-card:hover {
+            background: rgba(100, 150, 255, 0.12);
+            border-color: rgba(100, 150, 255, 0.6);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(100, 150, 255, 0.2);
+        }
+
+        .contact-info-card h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+            color: #6496ff;
+            font-weight: 600;
+        }
+
+        .contact-info-card a {
+            color: #cbd5e1;
+            text-decoration: none;
+            word-break: break-all;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+
+        .contact-info-card a:hover {
+            color: #6496ff;
+        }
+
+        /* Footer */
+        footer {
+            background-color: rgba(10, 14, 39, 0.8);
+            color: #708090;
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(100, 150, 255, 0.2);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav .container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav a {
+                margin-left: 1rem;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 3rem 2rem;
+                min-height: auto;
+            }
+
+            .hero-content h2 {
+                font-size: 2.5rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .about h3,
+            .portfolio h3,
+            .services h3,
+            .testimonials h3,
+            .contact h3 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <h1>Hannah Nyagah</h1>
+            <div>
+                <a href="#about">About</a>
+                <a href="#portfolio">Portfolio</a>
+                <a href="#services">Services</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Hi, I'm Hannah Nyagah — a passionate Graphic Designer crafting visual stories.</h2>
+            <p>I specialize in brand identity, digital illustrations, and modern visual design that brings your vision to life.</p>
+            <a href="#portfolio" class="cta-button">View My Work</a>
+        </div>
+        <div class="profile-image">
+            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG-20251104-WA0002-7Gac72x2b9e5XfAyPcsCiZLYI0fzlk.jpg" alt="Hannah Nyagah - Graphic Designer">
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div>
+                    <h3>About Me</h3>
+                    <p class="about-text">Welcome! I'm Hannah, a graphic designer with a passion for creating meaningful visual experiences. With over 5 years of experience in the design industry, I've had the privilege of working with diverse brands and clients to bring their visions to life.</p>
+                    <p class="about-text">Whether its your personal brand or your business,I design visuals that sell connect and stand out</p>
+                    <div class="quote">"Design is thinking made visual."</div>
+                </div>
+                <div>
+                    <h3>Skills & Tools</h3>
+                    <div class="skills">
+                        <div class="skill-tag">Adobe Illustrator</div>
+                        <div class="skill-tag">Photoshop</div>
+                        <div class="skill-tag">Figma</div>
+                        <div class="skill-tag">Canva</div>
+                        <div class="skill-tag">Brand Identity</div>
+                        <div class="skill-tag">UI/UX Design</div>
+                        <div class="skill-tag">Illustration</div>
+                        <div class="skill-tag">Typography</div>
+                        <div class="skill-tag">Motion Design</div>
+                        <div class="skill-tag">Web Design</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="portfolio" id="portfolio">
+        <div class="container">
+            <h3>Featured Work</h3>
+            <div class="portfolio-grid">
+                <div class="portfolio-card">
+                    <div class="portfolio-card-image">🎨</div>
+                    <div class="portfolio-card-content">
+                        <span class="portfolio-card-category">Branding</span>
+                        <h4>Minimal Brand Kit</h4>
+                        <p>A complete brand identity system featuring logo design, color palette, and typography guidelines.</p>
+                    </div>
+                </div>
+                <div class="portfolio-card">
+                    <div class="portfolio-card-image">✨</div>
+                    <div class="portfolio-card-content">
+                        <span class="portfolio-card-category">Illustrations</span>
+                        <h4>Digital Illustrations</h4>
+                        <p>Custom digital illustrations for editorial and commercial projects with unique artistic style.</p>
+                    </div>
+                </div>
+                <div class="portfolio-card">
+                    <div class="portfolio-card-image">📱</div>
+                    <div class="portfolio-card-content">
+                        <span class="portfolio-card-category">Social Media</span>
+                        <h4>Social Media Campaign</h4>
+                        <p>Cohesive social media designs for Instagram, LinkedIn, and other platforms. Engaging and on-brand.</p>
+                    </div>
+                </div>
+                <div class="portfolio-card">
+                    <div class="portfolio-card-image">🎭</div>
+                    <div class="portfolio-card-content">
+                        <span class="portfolio-card-category">Posters</span>
+                        <h4>Event Poster Design</h4>
+                        <p>Bold and creative poster designs for events, exhibitions, and promotional campaigns.</p>
+                    </div>
+                </div>
+                <div class="portfolio-card">
+                    <div class="portfolio-card-image">💻</div>
+                    <div class="portfolio-card-content">
+                        <span class="portfolio-card-category">UI Design</span>
+                        <h4>Web Interface Design</h4>
+                        <p>Beautiful and functional user interface designs for web and mobile applications.</p>
+                    </div>
+                </div>
+                <div class="portfolio-card">
+                    <div class="portfolio-card-image">📊</div>
+                    <div class="portfolio-card-content">
+                        <span class="portfolio-card-category">Marketing</span>
+                        <h4>Marketing Collateral</h4>
+                        <p>Comprehensive marketing materials including brochures, flyers, and business cards.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <h3>My Services</h3>
+            <div class="services-grid">
+                <div class="service-item">
+                    <div class="service-icon">🏷️</div>
+                    <h4>Logo Design</h4>
+                    <p>Custom logo design that captures your brand's essence and makes a lasting impression.</p>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon">🎨</div>
+                    <h4>Brand Kits</h4>
+                    <p>Complete brand identity packages with style guides and design systems.</p>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon">📄</div>
+                    <h4>Poster Design</h4>
+                    <p>Eye-catching poster designs for events, promotions, and campaigns.</p>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon">💎</div>
+                    <h4>UI Design</h4>
+                    <p>User-centered interface designs for web and mobile applications.</p>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon">📢</div>
+                    <h4>Marketing Visuals</h4>
+                    <p>Engaging graphics and visuals for your marketing campaigns and content.</p>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon">✏️</div>
+                    <h4>Illustrations</h4>
+                    <p>Custom digital illustrations tailored to your project's unique needs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <h3>What Clients Say</h3>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Hannah's design work transformed our brand. Her attention to detail and creative vision exceeded our expectations. Highly recommended!"</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">AK</div>
+                        <div class="testimonial-info">
+                            <h4>Wangari Nguri</h4>
+                            <p>CEO, Auntie Jemimah creatives</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Working with Hannah was a pleasure. She brought fresh ideas to our project and delivered exceptional results on time. A true professional!"</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">JM</div>
+                        <div class="testimonial-info">
+                            <h4>Mosmax media group</h4>
+                            <p>Media group ltd</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Hannah's illustration work is simply stunning. She captures exactly what we envision and brings it to life beautifully. Can't wait to work together again!"</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">LN</div>
+                        <div class="testimonial-info">
+                            <h4>Aastan TV</h4>
+                            <p>Production company</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h3>Let's Create Something Amazing</h3>
+            <p class="contact-description">Have a project in mind? I'd love to hear about it. Get in touch and let's discuss how we can bring your vision to life.</p>
+            
+            <!-- Contact Info Cards for Email and WhatsApp -->
+            <div class="contact-info">
+                <div class="contact-info-card">
+                    <h4>Email</h4>
+                    <a href="mailto:nyagahann1@gmail.com">nyagahann1@gmail.com</a>
+                </div>
+                <div class="contact-info-card">
+                    <h4>WhatsApp</h4>
+                    <a href="https://wa.me/254700701785">+254 700 701 785</a>
+                </div>
+            </div>
+
+            <form class="contact-form">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea placeholder="Tell me about your project..."></textarea>
+                <button type="submit" class="cta-button">Send Message</button>
+            </form>
+            <div class="social-links">
+                <a href="#instagram">Instagram</a>
+                <a href="#behance">Behance</a>
+                <a href="#dribbble">Dribbble</a>
+                <a href="#linkedin">LinkedIn</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Hannah Nyagah. All rights reserved. Crafted with passion and design.</p>
+    </footer>
+</body>
+</html>
+
+
